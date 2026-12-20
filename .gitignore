@@ -1,0 +1,22 @@
+# Terraform working directory (providers, modules) — recreated by `terraform init`
+.terraform/
+
+# State files can contain secrets — never commit them
+*.tfstate
+*.tfstate.*
+
+# Saved plans and crash logs
+tfplan
+*.tfplan
+crash.log
+crash.*.log
+
+# Local backend settings (bucket name contains your AWS account ID)
+backend.hcl
+
+# Personal variable values (keep the .example file)
+*.tfvars
+!*.tfvars.example
+
+# NOTE: .terraform.lock.hcl is NOT ignored — commit it so every run uses the
+# exact same provider versions.
