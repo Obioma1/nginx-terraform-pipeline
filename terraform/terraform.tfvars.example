@@ -1,0 +1,10 @@
+# Optional. Copy to terraform.tfvars to override defaults when running locally.
+# (*.tfvars is git-ignored, so personal values like your IP never get committed.)
+
+aws_region    = "eu-west-2"
+project_name  = "nginx-demo"
+instance_type = "t3.micro"
+
+# Uncomment to practise SSH (find your IP with: curl -s https://checkip.amazonaws.com)
+# ssh_allowed_cidr = "203.0.113.10/32"
+# key_name         = "my-keypair"
