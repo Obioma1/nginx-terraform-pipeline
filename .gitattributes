@@ -1,0 +1,3 @@
+# Always use LF line endings in this repo, on every OS.
+# user_data.sh runs on Linux, and CRLF would break it.
+* text=auto eol=lf
