@@ -32,7 +32,7 @@ cat > /usr/share/nginx/html/index.html <<EOF
 <html>
 <head><title>${project_name}</title></head>
 <body style="font-family: sans-serif; max-width: 40rem; margin: 4rem auto;">
-  <h1>Deployed by Terraform + GitHub Actions</h1>
+  <h1>Deployed by Terraform + GitHub Actions (v2)</h1>
   <p>Project: <strong>${project_name}</strong></p>
   <p>Instance: <code>$INSTANCE_ID</code> in <code>$AZ</code></p>
   <p>Served by nginx on Amazon Linux 2023.</p>
