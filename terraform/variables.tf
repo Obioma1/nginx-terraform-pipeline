@@ -45,3 +45,7 @@ variable "key_name" {
   type        = string
   default     = null
 }
+
+variable "messy"   {
+type=string
+default="x"}
