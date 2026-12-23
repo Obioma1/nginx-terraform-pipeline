@@ -99,6 +99,19 @@ data "aws_iam_openid_connect_provider" "github" {
 }
 
 locals {
+  gh_owner = split("/", var.github_repo)[0]
+  gh_name  = split("/", var.github_repo)[1]
+
+  # The start of the token's "sub" claim. With IDs set it looks like
+  #   repo:Obioma1@55000760/nginx-terraform-pipeline@1506645239
+  # otherwise
+  #   repo:Obioma1/nginx-terraform-pipeline
+  gh_subject = (var.github_owner_id != null && var.github_repo_id != null
+    ? "repo:${local.gh_owner}@${var.github_owner_id}/${local.gh_name}@${var.github_repo_id}"
+  : "repo:${var.github_repo}")
+}
+
+locals {
   oidc_provider_arn = var.create_oidc_provider ? aws_iam_openid_connect_provider.github[0].arn : data.aws_iam_openid_connect_provider.github[0].arn
 }
 
@@ -130,9 +143,9 @@ data "aws_iam_policy_document" "github_trust" {
       test     = "StringLike"
       variable = "token.actions.githubusercontent.com:sub"
       values = [
-        "repo:${var.github_repo}:ref:refs/heads/main",
-        "repo:${var.github_repo}:pull_request",
-        "repo:${var.github_repo}:environment:production",
+        "${local.gh_subject}:ref:refs/heads/main",
+        "${local.gh_subject}:pull_request",
+        "${local.gh_subject}:environment:production",
       ]
     }
   }
